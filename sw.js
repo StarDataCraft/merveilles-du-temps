@@ -1,5 +1,5 @@
 /* Amélioration progressive : après une première visite, le musée s'ouvre sans connexion. */
-const C = 'merveilles-v1';
+const C = 'merveilles-v2';
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(C).then((c) => c.addAll(['./', './manifest.webmanifest', './icone.svg']))); });
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== C).map((x) => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {

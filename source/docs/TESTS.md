@@ -4,7 +4,7 @@ Environnement : Chromium sans écran, sous Linux. Relancer : `npm test`, puis `n
 
 | Vérification | Script | Résultat |
 |---|---|---|
-| Règles, solutions, contenus, sauvegarde | `npm test` | 40 tests réussis sur 40 |
+| Règles, solutions, contenus, sauvegarde | `npm test` | 41 tests réussis sur 41 |
 | Les 32 niveaux, dans toutes leurs versions, avec les cinq aides puis la validation normale | `e2e/niveaux.py` | 92 parcours réussis sur 92 |
 | Progrès conservés après actualisation | `e2e/niveaux.py` | 32 niveaux retrouvés |
 | Aucun débordement à 360 px (texte 22 et 34 px) et à 768 px, sur 52 écrans | `e2e/largeur.py` | 0 débordement |
@@ -21,3 +21,6 @@ Environnement : Chromium sans écran, sous Linux. Relancer : `npm test`, puis `n
 - Le réseau de Chine continentale ou d'un autre pays.
 - L'usage par des personnes âgées ou des enfants.
 - La relecture scientifique des textes. Les principaux faits de plusieurs niveaux ont été recoupés en ligne ; les autres textes viennent de connaissances générales. L'écran « À propos » distingue les pages consultées des simples points de départ conseillés.
+
+## Site en ligne
+Le 26 décembre 2026, un niveau a été terminé et enregistré sur l'adresse GitHub Pages, dans le navigateur intégré d'un ordinateur. Des voix françaises y étaient présentes ; leur rendu n'a pas été écouté.

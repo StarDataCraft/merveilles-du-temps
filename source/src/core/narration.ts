@@ -11,6 +11,12 @@ export function chunks(text: string, max = 180): string[] {
   }
   return out;
 }
+/** Voix françaises : celles de France d'abord, les voix fantaisie d'Apple en dernier. */
+const FANTAISIE = /^(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|mamie|papi)/i;
+export function sortVoices<V extends { lang: string; name: string }>(vs: V[]): V[] {
+  const rang = (v: V) => (FANTAISIE.test(v.name) ? 2 : 0) + (/^fr[-_]FR/i.test(v.lang) ? 0 : 1);
+  return vs.filter((v) => /^fr/i.test(v.lang)).sort((a, b) => rang(a) - rang(b));
+}
 class Narration {
   state: NState = 'arret'; text = ''; error = ''; rate = 0.9; voiceName = '';
   private subs = new Set<L>(); private run = 0; private relay: any = null; private relayAsked = false; private viaRelay = false;
@@ -18,7 +24,7 @@ class Narration {
   subscribe = (f: L) => { this.subs.add(f); return () => { this.subs.delete(f); }; };
   private emit() { this.subs.forEach((f) => f()); }
   private set(s: NState) { this.state = s; this.emit(); }
-  voices(): SpeechSynthesisVoice[] { try { return speechSynthesis.getVoices().filter((v) => /^fr/i.test(v.lang)); } catch { return []; } }
+  voices(): SpeechSynthesisVoice[] { try { return sortVoices(speechSynthesis.getVoices()); } catch { return []; } }
   supported() { return typeof window !== 'undefined' && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window; }
   private async getRelay() {
     if (this.relayAsked) return this.relay;

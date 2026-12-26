@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { afterLevel, askHint, declineHint, newHints, newTrace, recordMiss, seasonOf, setMode, shouldOffer, shuffled, suggestMode } from '../src/core/engines';
-import { chunks } from '../src/core/narration';
+import { chunks, sortVoices } from '../src/core/narration';
 import { LEVELS, PREVUS } from '../src/content/levels';
 import { SOURCES } from '../src/content/sources';
 import { STYLES } from '../src/content/styles';
@@ -24,7 +24,7 @@ describe('difficulté adaptative', () => {
   it('propose d’approfondir après deux visites aisées', () => { let t = newTrace(); t = afterLevel(t, { hints: 0, misses: 0 }); expect(suggestMode(t)).toBeNull(); t = afterLevel(t, { hints: 1, misses: 1 }); expect(suggestMode(t)).toBe('approfondie'); });
 });
 describe('saisons', () => { it('suit le calendrier et l’hémisphère', () => { expect(seasonOf(new Date(2026, 11, 26))).toBe('hiver'); expect(seasonOf(new Date(2026, 11, 26), true)).toBe('ete'); expect(seasonOf(new Date(2026, 3, 2))).toBe('printemps'); }); });
-describe('narration', () => { it('découpe sans perdre de texte', () => { const t = LEVELS.map((l) => l.recit).join(' '); const c = chunks(t); expect(Math.max(...c.map((x) => x.length))).toBeLessThanOrEqual(181); expect(c.join('').replace(/\s/g, '')).toBe(t.replace(/\s/g, '')); }); });
+describe('narration', () => { it('préfère une voix de France, sans fantaisie', () => { const v = (name: string, lang: string) => ({ name, lang }); expect(sortVoices([v('Amélie', 'fr-CA'), v('Eddy', 'fr-FR'), v('Daniel', 'en-GB'), v('Thomas', 'fr-FR')]).map((x) => x.name)).toEqual(['Thomas', 'Amélie', 'Eddy']); }); it('découpe sans perdre de texte', () => { const t = LEVELS.map((l) => l.recit).join(' '); const c = chunks(t); expect(Math.max(...c.map((x) => x.length))).toBeLessThanOrEqual(181); expect(c.join('').replace(/\s/g, '')).toBe(t.replace(/\s/g, '')); }); });
 describe('contenus', () => {
   it('au moins 24 niveaux, complets', () => {
     expect(LEVELS.length).toBeGreaterThanOrEqual(24); expect(new Set(LEVELS.map((l) => l.id)).size).toBe(LEVELS.length); expect(new Set(LEVELS.map((l) => l.mecanique)).size).toBeGreaterThanOrEqual(8);
